@@ -21,7 +21,9 @@ internal static class Online
         return "";
     }
 
-    internal static string Clean(string code) => new string(code.ToUpperInvariant().Where(c => Alphabet.Contains(c) || c is 'I' or 'L' or 'O' or '0' or '1').ToArray());
+    /// <summary>A typed code as the relay takes it: 6 to 12 of A-Z and 2-9 (relay/src/index.js). 0 and 1 become the letters they look like,
+    /// for the host and the friends alike.</summary>
+    internal static string Clean(string code) => new string(code.ToUpperInvariant().Replace('0', 'O').Replace('1', 'I').Where(c => c is >= 'A' and <= 'Z' or >= '2' and <= '9').Take(12).ToArray());
 
     internal static string HostCode(bool renew = false)
     {
@@ -32,12 +34,15 @@ internal static class Online
         return code;
     }
 
-    internal static void ShowCode(IWin32Window? owner, bool test = false)
+    /// <summary>Shows the code the game hosts with, and returns it: the one typed in the settings (<paramref name="typed"/>,
+    /// perhaps a friend's from an earlier join), or this PC's own when that is empty.</summary>
+    internal static string ShowCode(IWin32Window? owner, string typed, bool test = false)
     {
-        var code = HostCode();
+        var code = Mode("host", typed)["host:".Length..];
+        var own = Clean(typed).Length < 6;
         for (;;)
         {
-            try { Clipboard.SetText(code); } catch (System.Runtime.InteropServices.ExternalException) { }
+            if (!test) try { Clipboard.SetText(code); } catch (System.Runtime.InteropServices.ExternalException) { }
             // A task dialog shows its custom buttons either all as push buttons or all as command links
             // ("Cannot show both custom buttons and command links"): Close is a standard button.
             var done = TaskDialogButton.Close;
@@ -46,17 +51,19 @@ internal static class Online
             {
                 Caption = "Online game code",
                 Heading = "Your online game code:  " + code,
-                Text = "Copied to the clipboard: send it to the friends joining. It stays the same every time you host.\n\n" +
+                Text = "Copied to the clipboard: send it to the friends joining. " +
+                       (own ? "It stays the same every time you host.\n\n" : "It is the one typed in Multiplayer > Online game code: empty that box to host with your own code.\n\n") +
                        "Host: Multiplayer > Online play > Host an online game, press Play, then in the game Network > Host > Internet TCP/IP.\n" +
                        "Friends: Join an online game, type this code in Online game code, press Play, then Network > Join > Internet TCP/IP.",
                 Icon = TaskDialogIcon.Information,
-                Buttons = { renew, done },
+                Buttons = { done },
                 DefaultButton = done,
                 AllowCancel = true,
             };
+            if (own) page.Buttons.Add(renew);
             if (test) page.Created += (_, _) => done.PerformClick();   // --online-code-test: opens and closes by itself
             var picked = owner is null ? TaskDialog.ShowDialog(page) : TaskDialog.ShowDialog(owner, page);
-            if (picked != renew) return;
+            if (picked != renew) return code;
             code = HostCode(renew: true);
         }
     }
