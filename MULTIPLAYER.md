@@ -15,7 +15,7 @@ Friends need G-Nome 0.1.31 or later and must have opened it once, which is when 
 
 Works from any connection, Starlink and phone internet included, with no port forwarding, no VPN and no accounts. Everyone needs G-Nome 0.1.14 or later.
 
-1. **Host:** in the launcher, *Multiplayer > Online play > Host an online game*. *Tools > Online game code* shows your 6-letter code and copies it: send it to your friends. It stays the same each time you host, and the same tool makes a new one.
+1. **Host:** in the launcher, *Multiplayer > Online play > Host an online game*. *Tools > Online game code* shows your 6-letter code and copies it: send it to your friends. It stays the same each time you host, and the same tool makes a new one. You can also type a code of your own in *Multiplayer > Online game code*: 6 to 12 letters and numbers. A 0 becomes the letter O, a 1 becomes I, and anything past 12 is cut (from 0.1.32), so send friends the code the tool shows.
 2. **Host:** press Play, then in the game *Network > Host > Internet TCP/IP*, set up the game, and wait in the lobby.
 3. **Friends:** *Multiplayer > Online play > Join an online game*, type the code in *Online game code*, press Play, then *Network > Join > Internet TCP/IP*. The host's game appears in the list.
 

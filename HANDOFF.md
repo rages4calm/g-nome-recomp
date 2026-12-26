@@ -6,6 +6,18 @@ Updated 2026-12-12 (Claude sessions 4, 3, 2 and review sections below; the rest 
 
 (Rewritten 2026-12-13 by the owner's instruction.) The list Codex kept here was never the owner's rules and is withdrawn: it forced workarounds. The goal: G-Nome natively recompiled, working better and looking better than it did in 1997 on modern PCs, keeping its look (fades, art). **No workarounds: fix things properly**, including deliberate, tested changes to game behaviour and G-Nome's own copies of toolkit code. Prove causes with tools; never guess. Release downloads carry no game data.
 
+## Four fixes from g8x0 (2026-12-26, 0.1.32; PRs 3-6)
+
+- **Online codes** (`desktop/Online.cs`): Clean() now gives exactly what the relay takes (A-Z, 2-9, at most 12; 0 -> O,
+  1 -> I). ShowCode takes the typed setting and shows the code Mode("host") uses. `--online-code-test` compares them.
+- **Public list text** (`native/gamelist.c` env_utf8): name and password are read with GetEnvironmentVariableW, not getenv.
+  Checked with the real game hosting against a local stand-in relay: the old build sent invalid UTF-8 (connection closed).
+- **Mod browser** (`desktop/ModBrowser.cs`): install/update/remove know `.table.off` and a script mod's `disabled` file.
+  `--mod-off-test`.
+- **Game setup** (`desktop/DiscSetup.cs`): `Game/Scans` is copied into the new folder. Checked with the real disc image.
+- **Pad throttle** (`native/gamepad.c`): held VK_ADD/VK_SUBTRACT (mapped buttons) hand the throttle back from the stick.
+  Checked in 1-3 with GNOME_PAD_SIM + GNOME_PAD_MAP. Not tested: a physical controller, the listing on the live relay.
+
 ## Invite links (2026-12-21, 0.1.31)
 
 - **Flow** (`desktop/Invite.cs`): Tools > Copy invite link copies `https://carl-prewitt.com/gnome-join/#CODE`. The page
