@@ -52,6 +52,7 @@ Something broke? In the launcher, **Tools > Make a bug report**, then [open an i
 
 ## What's new
 
+- **0.1.33**: **RecompLauncher opens G-Nome's own launcher**. Play there now leads to every setting, online play, the public game list, the Mod browser and button remapping, with the saves and settings you already have. RecompLauncher's separate settings list for G-Nome is gone. Nothing changes for the normal download.
 - **0.1.32**: **fixes by [g8x0](https://github.com/g8x0)**. *Online game code* always shows the code you are really hosting with, codes you make up yourself can have a 0 or 1 in them or be long, and public game names and passwords work in any alphabet. Mods you switched off stay off when they update and leave nothing behind when removed. Running Game setup again keeps the manual scans you added. Controller buttons mapped to Throttle up and down work after you have used the stick.
 - **0.1.31**: **invite links**. *Tools > Copy invite link* gives you a link to paste in Discord or any chat. Friends click it and press Join, and G-Nome opens already set to join your game: no code to type, no accounts, no port forwarding.
 - **0.1.30**: **see further**: *Draw distance* (up to 3x as far, either renderer), *Full detail at any distance* (HAWCs and buildings keep their close-up models, no more popping), and with Sun shadows on you can turn off *The game's own shadows* to keep only the soft ones. Requested by Leo-Tyrant ([#1](https://github.com/rages4calm/g-nome-recomp/issues/1)) and DarkShadowRage.

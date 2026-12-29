@@ -170,7 +170,7 @@ Updated 2026-12-12 (Claude sessions 4, 3, 2 and review sections below; the rest 
 - Setup step: `GNome.exe --recomplauncher-prepare --rom=<cue>` (desktop/RecompLauncherSetup.cs, the protocol is
   Companion's `RecompLauncherPrepare`): progress lines, `wrong-input game ...` + exit 2 for another disc,
   `progress 1 Already built` when `Game/setup.json` matches this release.
-- Play (since 2026-12-29, the owner's call): `GNome.exe` with no arguments, so our launcher opens. Any argument would skip
+- Play (since 0.1.33, 2026-12-29, the owner's call): `GNome.exe` with no arguments, so our launcher opens. Any argument would skip
   the welcome and disc setup. `RECOMPLAUNCHER_MODE=bigpicture` still makes the game itself full screen
   (GameAdapter.BuildLaunchPlan). The manifest has no settings list: settings live only in our launcher.
 - Data: with `RECOMPLAUNCHER_DATA` set, or a `recompdata` folder beside GNome.exe, Portable.cs puts everything in it
