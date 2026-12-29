@@ -329,7 +329,7 @@ internal sealed class GameAdapter : JsonGameAdapterBase, IGameTools, IGameDiagno
         string Value(string key) => (values.TryGetValue(key, out var v) ? v : Game.Options.Single(o => o.Id == key).DefaultValue).ToString();
         var installation=GameInstallation.Current;
         var args = new List<string>{"--game-dir",installation.Data,"--map-dir",installation.Maps,"--scale",Value("graphics.scale")};
-        args.Add(Value("display.fullscreen").Equals("True",StringComparison.OrdinalIgnoreCase)?"--fullscreen":"--windowed");
+        args.Add(Value("display.fullscreen").Equals("True",StringComparison.OrdinalIgnoreCase)||Environment.GetEnvironmentVariable("RECOMPLAUNCHER_MODE")=="bigpicture"?"--fullscreen":"--windowed");   /* RecompLauncher's Big Picture: always full screen */
         args.AddRange(new[]{"--vsync",Value("display.vsync").Equals("True",StringComparison.OrdinalIgnoreCase)?"1":"0"});
         args.AddRange(new[]{"--music-volume",Value("audio.music-volume")});
         return new(installation.Runtime, installation.WorkingDirectory, args,

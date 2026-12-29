@@ -67,7 +67,7 @@ Updated 2026-12-12 (Claude sessions 4, 3, 2 and review sections below; the rest 
   throttle back to the keys until the stick moves again. Mission 1-3 HAWC: -15..71.
 - Shaping: scaled radial dead zone (GNOME_PAD_DEADZONE, default 10 %), curve 1.5 turn / 1.0 throttle / 2.0 aim,
   12 % cross dead zone on the left stick so straight ahead does not turn. GNOME_PAD_AIM 1-20 scales aim.
-  Launcher: input.gamepad-throttle / -aim / -deadzone; RecompLauncher manifest has throttle + aim speed.
+  Launcher: input.gamepad-throttle / -aim / -deadzone.
 - Tests: GNOME_PAD_SIM + GNOME_TRACE_PAD=1 (throttle values, "turn 0.21: held 7 of 31 ticks" each second).
   Verified 1-3: forward/stop/reverse, hold ramp, turn/twist/pitch ratios, keyboard + then stick then - hand-over.
 
@@ -169,13 +169,14 @@ Updated 2026-12-12 (Claude sessions 4, 3, 2 and review sections below; the rest 
   release: the zip is what RecompLauncher installs, `GNome.exe` is what the built-in updater and direct downloads use.
 - Setup step: `GNome.exe --recomplauncher-prepare --rom=<cue>` (desktop/RecompLauncherSetup.cs, the protocol is
   Companion's `RecompLauncherPrepare`): progress lines, `wrong-input game ...` + exit 2 for another disc,
-  `progress 1 Already built` when `Game/setup.json` matches this release. Play: `GNome.exe --no-launcher`
-  (exit 3 = not set up; `RECOMPLAUNCHER_MODE=bigpicture` starts full screen).
+  `progress 1 Already built` when `Game/setup.json` matches this release.
+- Play (since 2026-12-29, the owner's call): `GNome.exe` with no arguments, so our launcher opens. Any argument would skip
+  the welcome and disc setup. `RECOMPLAUNCHER_MODE=bigpicture` still makes the game itself full screen
+  (GameAdapter.BuildLaunchPlan). The manifest has no settings list: settings live only in our launcher.
 - Data: with `RECOMPLAUNCHER_DATA` set, or a `recompdata` folder beside GNome.exe, Portable.cs puts everything in it
-  (runtime under `cache\Runtime`, photo-mode shots under `Screenshots`), and Updater.cs never updates itself.
-- Settings on RecompLauncher's page edit the Companion settings JSON directly. Strings are written with their quotes
-  (`"\"hardware\""`), switches as `true`/`false`: RecompLauncher parses each value as JSON. Keep option ids in step
-  with GameAdapter.cs. Check: the schema (https://recomplauncher.com/schema/recomplauncher.json) and
+  (runtime under `cache\Runtime`, photo-mode shots under `Screenshots`).
+  Updater.cs never updates this copy: a self-update could clash with RecompLauncher's own copy of the files.
+- Check the manifest: the schema (https://recomplauncher.com/schema/recomplauncher.json) and
   `.tools/companion-launcher/scripts/check_recomplauncher.py recomplauncher.json`.
 - No `dumps`: a multi-track CD has no single CRC32 to verify against Redump, so the copy is checked by the
   `iso9660` file `G-INSTAL.BMP` and by the setup step's own file check.

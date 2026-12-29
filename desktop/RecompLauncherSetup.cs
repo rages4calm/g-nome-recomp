@@ -6,13 +6,13 @@ using Companion.Launcher.Core;
 /// "progress 1 Already built" without needing the disc. The protocol itself is Companion's RecompLauncherPrepare.</summary>
 internal sealed class RecompLauncherSetup : IRecompLauncherGame
 {
-    /// <summary>Play (GNome.exe --no-launcher) before setup: recomplauncher.json's exit_codes tells the player to press Set Up.</summary>
+    /// <summary>Exit code of GNome.exe --no-launcher (or an invite) before setup.</summary>
     internal const int NotSetUp = 3;
 
     private static DiscSetup.Expected Expected(GameInstallation installation) =>
         DiscSetup.Load(Path.Combine(installation.SetupFolder, "expected.json"));
 
-    /// <summary>True when Play can start the game: the disc's files are copied for this release (a release with a new
+    /// <summary>True when the game can start: the disc's files are copied for this release (a release with a new
     /// file list sets up again). A build that carries the game itself (never the public download) is always ready.</summary>
     internal static bool Ready()
     {

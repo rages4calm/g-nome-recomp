@@ -46,7 +46,7 @@
 
 Everything goes into a **`GNome Data`** folder next to `GNome.exe`: keep the two together. The launcher updates itself from this page when a new version is out.
 
-**Using [RecompLauncher](https://recomplauncher.com)?** Add G-Nome there instead and give it your CD's `.cue` dump: it checks the disc, copies the game once, and Play starts it directly. Renderer, widescreen, frame rate, lighting, window mode, controls and volume are on its settings screen; saves and settings are backed up with the game, and Big Picture mode starts it full screen. Everything stays in the game's `recompdata` folder, G-Nome's own updater is off (RecompLauncher brings each release), and *Open G-Nome's Own Launcher* on the game's page leads to `GNome.exe` for online play by code, the public game list, the Mod browser and button remapping.
+**Using [RecompLauncher](https://recomplauncher.com)?** Give it your CD's `.cue` dump and it checks the disc and copies the game once. Play then opens G-Nome's own launcher, with every setting, online play, the public game list, the Mod browser and button remapping, just like the normal download. It uses the saves and settings you already have there (the game's `recompdata` folder). G-Nome's own updater is off there: RecompLauncher brings each release. In Big Picture mode the game itself starts full screen.
 
 Something broke? In the launcher, **Tools > Make a bug report**, then [open an issue](https://github.com/rages4calm/g-nome-recomp/issues/new/choose) and drag the zip in.
 

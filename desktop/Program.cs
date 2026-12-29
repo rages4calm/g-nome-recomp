@@ -62,13 +62,12 @@ internal static class Program
                 /* The launcher's windows don't set an icon: give each one G-Nome's as it appears. */
                 Application.Idle += (_, _) => { if (AppIcon.Get() is Icon icon) foreach (Form form in Application.OpenForms) if (form.Icon != icon) form.Icon = icon; };
                 return CompanionApplication.Run(new GameAdapter(), args); }
-            /* --no-launcher: Play in RecompLauncher (recomplauncher.json "start"), straight into the game with the saved settings */
+            /* --no-launcher: straight into the game with the saved settings (tools/native_probe.py; RecompLauncher opens the launcher) */
             if(!RecompLauncherSetup.Ready()){Console.Error.WriteLine("G-Nome is not set up yet: its files have not been copied from your CD.");return RecompLauncherSetup.NotSetUp;}
             Invite.Register();
             var adapter=new GameAdapter();var profile=adapter.Profiles.Single();
             var plan=adapter.BuildLaunchPlan(profile,adapter.ReadSettings(profile).Values,false);
             var arguments=plan.Arguments.Concat(args.Where(a=>a!="--no-launcher")).ToList();
-            if(Environment.GetEnvironmentVariable("RECOMPLAUNCHER_MODE")=="bigpicture")arguments=arguments.Select(a=>a=="--windowed"?"--fullscreen":a).ToList();   /* Big Picture: full screen */
             using var game=ProcessGameRuntime.Start(plan with {Arguments=arguments});
             game.WaitForExitAsync().GetAwaiter().GetResult();return game.ExitCode;
         }
